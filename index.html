@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра "Жизнь"</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <h1>Игра "Жизнь"</h1>
+            
+            <div class="game-info">
+                <div class="counter">Поколение: {{ generation }}</div>
+                <div class="counter">Живых клеток: {{ aliveCells }}</div>
+            </div>
+            
+            <div class="controls">
+                <button 
+                    v-if="!isRunning" 
+                    @click="startGame" 
+                    class="btn-start"
+                >
+                    Старт
+                </button>
+                <button 
+                    v-else 
+                    @click="pauseGame" 
+                    class="btn-pause"
+                >
+                    Пауза
+                </button>
+                <button @click="resetGame" class="btn-reset">Сброс</button>
+            </div>
+            
+            <div class="game-field">
+                <table>
+                    <tr v-for="(row, rowIndex) in grid" :key="rowIndex">
+                        <td 
+                            v-for="(cell, colIndex) in row" 
+                            :key="colIndex"
+                            :class="['cell', { 'alive': cell }]"
+                            @click="toggleCell(rowIndex, colIndex)"
+                        ></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
