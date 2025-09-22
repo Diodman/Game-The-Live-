@@ -5,7 +5,8 @@ new Vue({
         gridSize: 25,
         isRunning: false,
         generation: 0,
-        gameInterval: null
+        gameInterval: null,
+        savedStates: []
     },
     computed: {
         aliveCells() {
@@ -105,6 +106,28 @@ new Vue({
                 }
             }
             return count;
+        },
+
+        saveState() {
+            const gridCopy = JSON.parse(JSON.stringify(this.grid));
+            
+            this.savedStates.push({
+                grid: gridCopy,
+                generation: this.generation,
+                timestamp: new Date().toLocaleTimeString()
+            });
+        },
+
+        loadState(index) {
+            this.pauseGame();
+            
+            const savedState = this.savedStates[index];
+            this.grid = JSON.parse(JSON.stringify(savedState.grid));
+            this.generation = savedState.generation;
+        },
+
+        deleteState(index) {
+            this.savedStates.splice(index, 1);
         }
     },
     
