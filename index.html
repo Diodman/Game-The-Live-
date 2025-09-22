@@ -33,6 +33,23 @@
                     Пауза
                 </button>
                 <button @click="resetGame" class="btn-reset">Сброс</button>
+                <button @click="saveState" class="btn-save">Сохранить</button>
+            </div>
+
+            <!-- Блок сохранений -->
+            <div class="saves-section" v-if="savedStates.length > 0">
+                <h3>Сохраненные состояния:</h3>
+                <div class="saves-list">
+                    <div 
+                        v-for="(save, index) in savedStates" 
+                        :key="index"
+                        class="save-item"
+                    >
+                        <span>Сохранение {{ index + 1 }} (Поколение: {{ save.generation }})</span>
+                        <button @click="loadState(index)" class="btn-load">Загрузить</button>
+                        <button @click="deleteState(index)" class="btn-delete">Удалить</button>
+                    </div>
+                </div>
             </div>
             
             <div class="game-field">
